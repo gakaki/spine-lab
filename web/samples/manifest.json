@@ -1,0 +1,53 @@
+{
+  "source": "samples",
+  "projects": [
+    {
+      "id": "fanzheyu_baby",
+      "name": "翻车鱼 · 宝宝体",
+      "family": "翻车鱼",
+      "base_url": "samples/翻车鱼_宝宝体/",
+      "json_file": "翻车鱼_宝宝体.json",
+      "atlas_file": "翻车鱼_宝宝体.atlas.txt",
+      "spine_file": "翻车鱼_宝宝体.spine",
+      "animations": ["idle", "move"],
+      "skins": ["default"],
+      "version": "4.2.43"
+    },
+    {
+      "id": "shuimudeng",
+      "name": "水母灯",
+      "family": "桌面 · 海边",
+      "base_url": "samples/水母灯/",
+      "json_file": "水母灯.json",
+      "atlas_file": "水母灯.atlas.txt",
+      "spine_file": "水母灯.spine",
+      "animations": ["idle"],
+      "skins": ["default"],
+      "version": "4.2.43"
+    },
+    {
+      "id": "yezishu",
+      "name": "椰子树",
+      "family": "桌面 · 海边",
+      "base_url": "samples/椰子树/",
+      "json_file": "椰子树.json",
+      "atlas_file": "椰子树.atlas.txt",
+      "spine_file": "椰子树.spine",
+      "animations": ["idle"],
+      "skins": ["default"],
+      "version": "4.2.43"
+    },
+    {
+      "id": "shuimuguan",
+      "name": "水母罐",
+      "family": "桌面 · 海边",
+      "base_url": "samples/水母罐/",
+      "json_file": "水母罐.json",
+      "atlas_file": "水母罐.atlas.txt",
+      "spine_file": "水母罐.spine",
+      "animations": ["idle"],
+      "skins": ["default"],
+      "version": "4.2.43"
+    }
+  ]
+}

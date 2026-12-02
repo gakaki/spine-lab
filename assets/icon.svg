@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs>
+    <linearGradient id="bg" x1="120" y1="80" x2="900" y2="940" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#111923"/>
+      <stop offset="0.55" stop-color="#0a0e14"/>
+      <stop offset="1" stop-color="#07090d"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0" cy="0" r="1" gradientTransform="translate(735 240) rotate(130) scale(560)">
+      <stop stop-color="#6fd7e8" stop-opacity="0.2"/>
+      <stop offset="1" stop-color="#6fd7e8" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="spine" x1="280" y1="760" x2="760" y2="300" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#c8f35a"/>
+      <stop offset="0.52" stop-color="#d9ff7c"/>
+      <stop offset="1" stop-color="#6fd7e8"/>
+    </linearGradient>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="18"/>
+    </filter>
+  </defs>
+  <rect width="1024" height="1024" fill="url(#bg)"/>
+  <rect x="28" y="28" width="968" height="968" rx="202" fill="none" stroke="#ffffff" stroke-opacity="0.07" stroke-width="4"/>
+  <rect width="1024" height="1024" fill="url(#glow)"/>
+  <path d="M308 722C308 562 366 404 500 356C616 314 728 382 736 492C744 602 664 674 568 670C496 667 450 620 456 566C462 512 506 480 554 492C592 502 612 536 606 568"
+        fill="none" stroke="#c8f35a" stroke-opacity="0.14" stroke-width="92" stroke-linecap="round" filter="url(#shadow)"/>
+  <path d="M308 722C308 562 366 404 500 356C616 314 728 382 736 492C744 602 664 674 568 670C496 667 450 620 456 566C462 512 506 480 554 492C592 502 612 536 606 568"
+        fill="none" stroke="url(#spine)" stroke-width="70" stroke-linecap="round" stroke-linejoin="round"/>
+  <g fill="#c8f35a">
+    <circle cx="308" cy="722" r="24"/>
+    <circle cx="365" cy="521" r="18"/>
+    <circle cx="500" cy="356" r="21"/>
+    <circle cx="686" cy="414" r="17"/>
+  </g>
+  <g fill="#6fd7e8">
+    <circle cx="736" cy="492" r="18"/>
+    <circle cx="568" cy="670" r="21"/>
+    <circle cx="456" cy="566" r="15"/>
+    <circle cx="554" cy="492" r="13"/>
+  </g>
+  <circle cx="606" cy="568" r="29" fill="#0b1118" stroke="#efffd1" stroke-width="8"/>
+</svg>

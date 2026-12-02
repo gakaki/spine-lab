@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f7fa">
+  <title>Spine Lab · 动画与换装预览</title>
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+  <script>
+    if (window.__SPINE_LAB_NATIVE__) document.documentElement.classList.add("desktop");
+  </script>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="app" id="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" role="img">
+            <path d="M7 24V14a9 9 0 0 1 18 0v10" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/>
+            <circle cx="16" cy="20" r="3" fill="currentColor"/>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title">Spine Lab</div>
+          <div class="brand-subtitle">拖入工程，立刻看动画与换装</div>
+        </div>
+      </div>
+      <div class="runtime-chips" aria-label="运行时版本">
+        <span class="chip chip-hot">NSH 0.6.1</span>
+        <span class="chip">GPUI Kit 0.10.0</span>
+        <span class="chip">Spine 4.3</span>
+        <span class="chip chip-muted">Rust · no TSX</span>
+      </div>
+      <div class="topbar-actions">
+        <button class="button button-ghost" id="open-folder" type="button">载入文件夹</button>
+        <button class="button button-ghost" id="open-spine" type="button">载入 .spine</button>
+        <button class="button button-primary" id="restart" type="button" title="重新播放当前动作">重播</button>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <aside class="sidebar">
+        <div class="panel-heading">
+          <div>
+            <div class="eyebrow">素材库</div>
+            <h1>工程</h1>
+          </div>
+          <span class="count" id="project-count">0</span>
+        </div>
+        <div class="search-wrap">
+          <input id="project-search" class="search" type="search" placeholder="搜索工程、动作、皮肤" autocomplete="off">
+        </div>
+        <div class="project-list" id="project-list" role="list"></div>
+        <div class="sidebar-footer">
+          <div class="drop-mini">
+            <strong>把文件夹拖到窗口里</strong>
+            <span>支持 .spine / .json / .skel 与图集</span>
+          </div>
+          <button class="text-button" id="load-samples" type="button">恢复内置示例</button>
+        </div>
+      </aside>
+
+      <section class="stage" id="stage">
+        <canvas id="spine-canvas" aria-label="Spine 动画画布"></canvas>
+        <div class="stage-empty" id="stage-empty">
+          <div class="empty-orbit" aria-hidden="true">
+            <span></span><span></span><span></span>
+          </div>
+          <div class="empty-title">拖入 Spine 工程</div>
+          <p>拖入 <code>.spine</code>、整个导出文件夹，或选择目录。<br>同目录需要 <code>.json</code> / <code>.atlas.txt</code> / 图集纹理。</p>
+          <div class="empty-actions">
+            <button class="button button-primary" id="empty-folder" type="button">选择文件夹</button>
+            <button class="button button-ghost" id="empty-samples" type="button">打开内置示例</button>
+          </div>
+        </div>
+        <div class="stage-loading" id="stage-loading" hidden>
+          <span class="spinner" aria-hidden="true"></span>
+          <span id="loading-label">正在载入</span>
+        </div>
+        <div class="stage-badge" id="stage-badge" hidden>
+          <span class="live-dot"></span>
+          <span id="stage-project"></span>
+          <span class="stage-version" id="stage-version"></span>
+        </div>
+        <div class="canvas-tools">
+          <button class="icon-button" id="zoom-out" type="button" aria-label="缩小">−</button>
+          <button class="zoom-readout" id="zoom-readout" type="button" title="点击适应窗口">100%</button>
+          <button class="icon-button" id="zoom-in" type="button" aria-label="放大">+</button>
+          <span class="tool-separator"></span>
+          <button class="icon-button" id="fit" type="button" aria-label="适应窗口" title="适应窗口">⌂</button>
+          <button class="icon-button" id="toggle-grid" type="button" aria-label="切换背景" title="切换背景">◫</button>
+        </div>
+        <div class="transport">
+          <button class="play-button" id="play-toggle" type="button" aria-label="播放或暂停">
+            <span id="play-icon">Ⅱ</span>
+          </button>
+          <div class="transport-main">
+            <div class="transport-row">
+              <span class="animation-name" id="current-animation">未载入</span>
+              <span class="time-readout" id="time-readout">0.00 / 0.00s</span>
+            </div>
+            <input id="timeline" class="timeline" type="range" min="0" max="1" step="0.001" value="0" aria-label="动画进度">
+          </div>
+          <div class="speed-control">
+            <span>速度</span>
+            <input id="speed" type="range" min="0.1" max="2.5" step="0.1" value="1" aria-label="播放速度">
+            <output id="speed-readout">1.0×</output>
+          </div>
+          <label class="toggle-label">
+            <input id="loop" type="checkbox" checked>
+            <span>循环</span>
+          </label>
+        </div>
+        <div class="drop-overlay" id="drop-overlay" hidden>
+          <div class="drop-card">
+            <div class="drop-icon">↓</div>
+            <strong>松开即可载入</strong>
+            <span>文件夹、.spine 工程或导出文件</span>
+          </div>
+        </div>
+      </section>
+
+      <aside class="inspector">
+        <div class="inspector-head">
+          <div>
+            <div class="eyebrow">Inspector</div>
+            <h2>动作与换装</h2>
+          </div>
+          <span class="fps-pill"><span id="fps">--</span> FPS</span>
+        </div>
+        <div class="inspector-scroll">
+          <section class="section">
+            <div class="section-heading">
+              <h3>动作</h3>
+              <span id="animation-count">0</span>
+            </div>
+            <div class="animation-list" id="animation-list"></div>
+          </section>
+          <section class="section">
+            <div class="section-heading">
+              <h3>换装 / 皮肤</h3>
+              <span id="skin-count">0</span>
+            </div>
+            <div class="skin-grid" id="skin-list"></div>
+          </section>
+          <section class="section">
+            <div class="section-heading">
+              <h3>显示</h3>
+            </div>
+            <div class="display-options">
+              <label class="switch-row"><span>骨骼标记</span><input id="show-bones" type="checkbox"><i></i></label>
+              <label class="switch-row"><span>透明背景</span><input id="transparent-bg" type="checkbox"><i></i></label>
+              <label class="switch-row"><span>慢动作</span><input id="slow-motion" type="checkbox"><i></i></label>
+            </div>
+          </section>
+          <section class="section meta-section">
+            <div class="section-heading"><h3>工程信息</h3></div>
+            <dl class="meta-grid">
+              <div><dt>骨架</dt><dd id="meta-skeleton">—</dd></div>
+              <div><dt>版本</dt><dd id="meta-version">—</dd></div>
+              <div><dt>图集页</dt><dd id="meta-pages">—</dd></div>
+              <div><dt>区域</dt><dd id="meta-regions">—</dd></div>
+            </dl>
+            <div class="source-path" id="source-path">等待载入素材</div>
+          </section>
+        </div>
+      </aside>
+    </main>
+
+    <footer class="statusbar">
+      <span><span class="status-dot" id="status-dot"></span><span id="status-text">准备就绪</span></span>
+      <span class="status-tip">滚轮缩放 · 拖动画布平移 · <kbd>Space</kbd> 播放/暂停 · <kbd>F</kbd> 适应窗口</span>
+      <span id="runtime-label">WebGL · official runtime</span>
+    </footer>
+  </div>
+
+  <input id="folder-input" type="file" webkitdirectory multiple hidden>
+  <input id="spine-input" type="file" accept=".spine,.json,.skel,.atlas,.txt,.png,.webp" multiple hidden>
+  <div class="toast-stack" id="toast-stack" aria-live="polite"></div>
+
+  <script src="./vendor/spine-webgl.min.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
